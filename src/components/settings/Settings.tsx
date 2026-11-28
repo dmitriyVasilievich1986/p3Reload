@@ -7,17 +7,18 @@ import { useSearchParams } from 'react-router';
 import exportIcon from '@assets/export.svg';
 import gearIcon from '@assets/gear.svg';
 import importIcon from '@assets/import.svg';
+import { Tooltip, TooltipPositions } from '@components/tooltip';
 import { DatesFormat } from '@constants/dates';
-import {
-  DEFAULT_MAIN_CHAR_NAME,
-  DEFAULT_MAIN_CHAR_SURNAME,
-  SettingsParams,
-} from '@constants/settings';
+import { DEFAULT_MAIN_CHAR_NAME, SettingsParams } from '@constants/settings';
 import { Calendar } from '@services/calendar/Calendar';
 import { useMainStore } from '@store/main';
 
 import type { SettingsProps } from './types';
 import type { DaySerializedType } from '@services/day/types';
+
+// The surname has no in-game default (DEFAULT_MAIN_CHAR_SURNAME is empty),
+// so the input gets its own hint text instead of a blank placeholder.
+const MAIN_CHAR_SURNAME_PLACEHOLDER = 'Surname';
 
 const ACTION_BUTTON_CLASSNAME = classNames(
   'inline-flex size-8 shrink-0 items-center justify-center rounded-md',
@@ -271,7 +272,7 @@ export function Settings({ className }: SettingsProps) {
                       type="text"
                       value={mainCharSurname}
                       onChange={handleMainCharSurnameChange}
-                      placeholder={DEFAULT_MAIN_CHAR_SURNAME}
+                      placeholder={MAIN_CHAR_SURNAME_PLACEHOLDER}
                       className={classNames(
                         'w-full rounded-md border px-2 py-1.5 text-sm',
                         'border-slate-200 bg-white text-slate-900 placeholder:text-slate-400',
@@ -318,34 +319,46 @@ export function Settings({ className }: SettingsProps) {
                       </span>
 
                       <div className="flex items-center gap-1">
-                        <button
-                          type="button"
-                          aria-label="Import calendar"
-                          onClick={handleImportClick}
-                          className={ACTION_BUTTON_CLASSNAME}
+                        <Tooltip
+                          content="Import calendar from a JSON file"
+                          position={TooltipPositions.top}
                         >
-                          <img
-                            src={importIcon}
-                            alt=""
-                            aria-hidden="true"
-                            className="size-4 dark:invert"
-                          />
-                        </button>
+                          <button
+                            type="button"
+                            aria-label="Import calendar"
+                            onClick={handleImportClick}
+                            className={ACTION_BUTTON_CLASSNAME}
+                          >
+                            <img
+                              src={importIcon}
+                              alt=""
+                              aria-hidden="true"
+                              className="size-4 dark:invert"
+                            />
+                          </button>
+                        </Tooltip>
 
-                        <button
-                          type="button"
-                          aria-label="Export calendar"
-                          onClick={handleExport}
-                          disabled={calendar === null}
-                          className={ACTION_BUTTON_CLASSNAME}
+                        {/* The disabled button has pointer-events: none, so hover lands on
+                            the Tooltip wrapper and the hint still shows. */}
+                        <Tooltip
+                          content="Export calendar as a JSON file"
+                          position={TooltipPositions.top}
                         >
-                          <img
-                            src={exportIcon}
-                            alt=""
-                            aria-hidden="true"
-                            className="size-4 dark:invert"
-                          />
-                        </button>
+                          <button
+                            type="button"
+                            aria-label="Export calendar"
+                            onClick={handleExport}
+                            disabled={calendar === null}
+                            className={ACTION_BUTTON_CLASSNAME}
+                          >
+                            <img
+                              src={exportIcon}
+                              alt=""
+                              aria-hidden="true"
+                              className="size-4 dark:invert"
+                            />
+                          </button>
+                        </Tooltip>
                       </div>
                     </div>
 
