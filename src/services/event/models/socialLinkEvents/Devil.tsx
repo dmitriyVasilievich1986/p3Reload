@@ -80,12 +80,7 @@ export class DevilEvent extends SocialLinkEventBase {
             {stats.level === 0 ? (
               <TextRow textAlign="center" isBold key="text" text="Create a bond with Social Link" />
             ) : (
-              <TextRow
-                textAlign="center"
-                isBold
-                key="text"
-                text="Increase bond level with Social Link"
-              />
+              <TextRow textAlign="center" isBold key="text" text="Choose any" />
             )}
           </>
         }
