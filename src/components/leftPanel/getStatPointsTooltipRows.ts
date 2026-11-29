@@ -11,17 +11,23 @@ function formatPoints(points: number): string {
 
 /**
  * Builds label/value rows for a stat-badge tooltip.
+ *
+ * `isNewLevel` is meant for social links only: their points reset on level
+ * up, so when it's true the previous points are shown as 0 (e.g. "0 -> 5 pts.")
+ * instead of the previous level's total.
  */
 export function getStatPointsTooltipRows(
   currentPoints: number,
   pointsToNextLevel: number | null,
-  previousPoints?: number
+  previousPoints?: number,
+  isNewLevel = false
 ): StatPointsTooltipRow[] {
   const nextLabel = pointsToNextLevel == null ? 'max' : formatPoints(pointsToNextLevel);
   const pointsLeft = pointsToNextLevel == null ? 0 : Math.max(0, pointsToNextLevel - currentPoints);
+  const shownPreviousPoints = isNewLevel ? 0 : previousPoints;
   const currentValue =
-    previousPoints != null && previousPoints !== currentPoints
-      ? `${previousPoints} -> ${formatPoints(currentPoints)}`
+    shownPreviousPoints != null && shownPreviousPoints !== currentPoints
+      ? `${shownPreviousPoints} -> ${formatPoints(currentPoints)}`
       : formatPoints(currentPoints);
 
   return [

@@ -90,6 +90,7 @@ export function LeftPanel() {
       <ul className="flex flex-col gap-2" aria-label="Social link stats">
         {Object.values(Arcanas).map((arcana) => {
           const { level, currentPoints, currentSocialLinkLevel } = socialLinkStats[arcana];
+          const previousSocialLink = previousSocialLinkStats[arcana];
 
           return (
             <StatRow
@@ -100,8 +101,9 @@ export function LeftPanel() {
               tooltip={
                 <StatPointsTooltipContent
                   currentPoints={currentPoints}
-                  previousPoints={previousSocialLinkStats[arcana].currentPoints}
+                  previousPoints={previousSocialLink.currentPoints}
                   pointsToNextLevel={currentSocialLinkLevel.pointsToNextLevel}
+                  isNewLevel={previousSocialLink.level !== level}
                 />
               }
             />
