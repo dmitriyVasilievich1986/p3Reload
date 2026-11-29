@@ -6,6 +6,9 @@ export const FlagEventsNames = {
   JusticeFlag3: 'JusticeFlag3Event',
   HangedManFlag: 'HangedManFlagEvent',
   HierophantFlag: 'HierophantFlagEvent',
+  DevilFlag1: 'DevilFlag1Event',
+  DevilFlag2: 'DevilFlag2Event',
+  DevilFlag3: 'DevilFlag3Event',
 } as const;
 
 export type FlagEventsNamesType = (typeof FlagEventsNames)[keyof typeof FlagEventsNames];

@@ -1,23 +1,20 @@
-import dayjs from 'dayjs';
-
 import { Card } from '@components/card';
 import { LabelRow, TextRow } from '@components/row';
 import { Arcanas, type ArcanasType } from '@constants/arcanas';
 import { DayOfWeek } from '@constants/dayOfWeek';
+import { Flags } from '@constants/flags';
 import { Districts } from '@constants/places';
 import { socialLinkFullNames } from '@constants/socialLinkNames';
 import { Times } from '@constants/times';
 import {
   type AvailabilityBase,
   SocialLinkLevelAvailability,
+  IsEventInHistoryAvailability,
   TimeAvailability,
   DayOfWeekAvailability,
-  DateAvailability,
-  CharacterStatsAvailability,
   type IsAvailableProps,
 } from '@services/availability';
 import { SocialLinkLevel } from '@services/stats';
-import { CharacterStatsNames } from '@services/stats/characterStats/types';
 
 import { SocialLinkEventBase } from './base';
 
@@ -30,10 +27,8 @@ export class DevilEvent extends SocialLinkEventBase {
   static readonly district: string = Districts.PaulowniaMall;
 
   static readonly availabilities: AvailabilityBase[] = [
-    new SocialLinkLevelAvailability({ name: Arcanas.Hermit, operator: 'ge', level: 4 }),
     new SocialLinkLevelAvailability({ name: Arcanas.Devil, operator: 'lt', level: 10 }),
-    new CharacterStatsAvailability({ name: CharacterStatsNames.Charm, operator: 'ge', level: 4 }),
-    new DateAvailability({ operator: 'ge', value: dayjs('2009-05-16') }),
+    new IsEventInHistoryAvailability({ name: Flags.DevilFlag3, isInHistory: true }),
     new TimeAvailability({ times: [Times.Evening] }),
     new DayOfWeekAvailability({
       daysOfWeek: [DayOfWeek.Tuesday, DayOfWeek.Saturday],
