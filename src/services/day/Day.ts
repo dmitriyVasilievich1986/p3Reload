@@ -127,8 +127,8 @@ export class Day {
    */
   static sortEvents(events: BaseEvent[]): BaseEvent[] {
     const timesMapping = {
+      [Times.ExamResults]: 5,
       [Times.Morning]: 10,
-      [Times.ExamResults]: 15,
       [Times.DayFreeTime]: 20,
       [Times.Day]: 30,
       [Times.EveningFreeTime]: 40,

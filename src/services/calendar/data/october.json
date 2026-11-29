@@ -618,6 +618,14 @@
     "date": "2009-10-19",
     "events": [
       {
+        "name": "ExamResultsEvent",
+        "props": {
+          "isChangeable": false,
+          "skipCheck": false,
+          "time": "Exam Results"
+        }
+      },
+      {
         "name": "SchoolQuestionsEvent",
         "props": {
           "isChangeable": false,
@@ -642,14 +650,6 @@
           ],
           "skipCheck": false,
           "time": "Morning"
-        }
-      },
-      {
-        "name": "ExamResultsEvent",
-        "props": {
-          "isChangeable": false,
-          "skipCheck": false,
-          "time": "Exam Results"
         }
       },
       {
