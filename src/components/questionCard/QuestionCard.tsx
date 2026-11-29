@@ -17,7 +17,7 @@ const MAIN_CHAR_SURNAME_PLACEHOLDER = '${mainCharSurname}';
  * Shown in place of an answer's text when spoilers are hidden. Always the
  * same string regardless of the real answer, so it never hints at length.
  */
-const HIDDEN_ANSWER_TEXT = 'Hidden to avoid spoilers';
+const HIDDEN_ANSWER_TEXT = 'Hidden to avoid spoilers. Change visibility in the settings.';
 
 const answerPointClasses: Record<AnswerPoint, string> = {
   [AnswerPoints.none]: 'bg-transparent text-slate-700 dark:text-slate-200',

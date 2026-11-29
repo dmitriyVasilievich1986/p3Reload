@@ -8,7 +8,7 @@ import { AnswerPoints } from './types';
 
 import type { ReactElement } from 'react';
 
-const HIDDEN_ANSWER_TEXT = 'Hidden to avoid spoilers';
+const HIDDEN_ANSWER_TEXT = 'Hidden to avoid spoilers. Change visibility in the settings.';
 
 function renderQuestionCard(ui: ReactElement, initialEntry = '/') {
   return render(<MemoryRouter initialEntries={[initialEntry]}>{ui}</MemoryRouter>);
