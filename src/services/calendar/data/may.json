@@ -37,7 +37,7 @@
       {
         "name": "JusticeFlag3Event",
         "props": {
-          "time": "Day free time",
+          "time": "Day Free Time",
           "isChangeable": false,
           "skipCheck": false
         }
@@ -156,7 +156,7 @@
       {
         "name": "HangedManFlagEvent",
         "props": {
-          "time": "Day free time",
+          "time": "Day Free Time",
           "isChangeable": false,
           "skipCheck": false
         }

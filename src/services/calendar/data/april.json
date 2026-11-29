@@ -651,7 +651,7 @@
       {
         "name": "JusticeFlag1Event",
         "props": {
-          "time": "Day free time",
+          "time": "Day Free Time",
           "isChangeable": false,
           "skipCheck": false
         }
@@ -709,7 +709,7 @@
       {
         "name": "JusticeFlag2Event",
         "props": {
-          "time": "Day free time",
+          "time": "Day Free Time",
           "isChangeable": false,
           "skipCheck": false
         }
