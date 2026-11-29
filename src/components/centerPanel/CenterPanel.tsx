@@ -160,9 +160,12 @@ export function CenterPanel() {
       aria-label="Center panel"
       className="min-h-0 min-w-0 flex-[2] overflow-y-auto border-slate-200 p-4 dark:border-slate-800"
     >
+      {/* -top-4/-mt-4 cancel the section's p-4 so the header sits flush with the top
+          edge and nothing scrolls into view above it. z-30 keeps it over the Card
+          badges (z-10) and clear button (z-20), which share this stacking context. */}
       <header
         aria-label="Day navigation"
-        className="sticky top-0 z-10 -mx-4 mb-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-slate-200 bg-slate-100 px-4 py-2 dark:border-slate-800 dark:bg-slate-950"
+        className="sticky -top-4 z-30 -mx-4 -mt-4 mb-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-slate-200 bg-slate-100 px-4 py-2 dark:border-slate-800 dark:bg-slate-950"
       >
         <div className="flex justify-start">
           <DateStepButton date={previousDate} direction={DateStepDirections.left} />

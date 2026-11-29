@@ -71,7 +71,13 @@ describe('CenterPanel', () => {
       'flex-[2]',
       'overflow-y-auto'
     );
-    expect(screen.getByRole('banner', { name: 'Day navigation' })).toHaveClass('sticky');
+    expect(screen.getByRole('banner', { name: 'Day navigation' })).toHaveClass(
+      'sticky',
+      '-top-4',
+      'z-30',
+      'bg-slate-100',
+      'dark:bg-slate-950'
+    );
     expect(screen.getByText('April 7, Tuesday')).toBeInTheDocument();
     expect(screen.queryByRole('img', { name: 'Full moon' })).not.toBeInTheDocument();
     expect(screen.queryByRole('img', { name: 'Holiday' })).not.toBeInTheDocument();
