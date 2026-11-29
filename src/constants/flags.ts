@@ -5,4 +5,5 @@ export const Flags = {
   JusticeFlag2: 'JusticeFlag2',
   JusticeFlag3: 'JusticeFlag3',
   HangedManFlag: 'HangedManFlag',
+  HierophantFlag: 'HierophantFlag',
 } as const;

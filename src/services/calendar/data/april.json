@@ -550,39 +550,11 @@
     "date": "2009-04-25",
     "events": [
       {
-        "name": "TextEvent",
+        "name": "HierophantFlagEvent",
         "props": {
-          "isTall": false,
           "time": "Day Free Time",
           "isChangeable": false,
-          "skipCheck": true,
-          "header": "Hierophant[Prerequisite]",
-          "rows": [
-            {
-              "name": "LabelRow",
-              "props": {
-                "label": "Name:",
-                "text": "Bunkichi and Mitsuko"
-              }
-            },
-            {
-              "name": "LabelRow",
-              "props": {
-                "label": "Place:",
-                "text": "Bookworms Used Books"
-              }
-            },
-            {
-              "name": "CheckboxRow",
-              "props": { "text": "Enter Bookworms bookstore to talk to them." }
-            },
-            {
-              "name": "CheckboxRow",
-              "props": {
-                "text": "Retrieve a Persimmon Leaf from Gekkoukan High School, Corridor."
-              }
-            }
-          ]
+          "skipCheck": false
         }
       },
       {

@@ -1,4 +1,5 @@
 import { HangedManFlagEvent } from './HangedManFlagEvent';
+import { HierophantFlagEvent } from './HierophantFlagEvent';
 import { JusticeFlag1Event } from './JusticeFlag1Event';
 import { JusticeFlag2Event } from './JusticeFlag2Event';
 import { JusticeFlag3Event } from './JusticeFlag3Event';
@@ -13,6 +14,7 @@ export const FlagEvents = {
   [FlagEventsNames.JusticeFlag2]: JusticeFlag2Event,
   [FlagEventsNames.JusticeFlag3]: JusticeFlag3Event,
   [FlagEventsNames.HangedManFlag]: HangedManFlagEvent,
+  [FlagEventsNames.HierophantFlag]: HierophantFlagEvent,
 } as const;
 
 export type FlagEventsType = (typeof FlagEvents)[keyof typeof FlagEvents];
@@ -20,6 +22,7 @@ export type FlagEventsType = (typeof FlagEvents)[keyof typeof FlagEvents];
 export { MoonFlagEvent } from './MoonFlagEvent';
 export { TowerFlagEvent } from './TowerFlagEvent';
 export { HangedManFlagEvent } from './HangedManFlagEvent';
+export { HierophantFlagEvent } from './HierophantFlagEvent';
 export { JusticeFlag1Event } from './JusticeFlag1Event';
 export { JusticeFlag2Event } from './JusticeFlag2Event';
 export { JusticeFlag3Event } from './JusticeFlag3Event';
