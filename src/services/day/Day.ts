@@ -319,7 +319,12 @@ export class Day {
   ): Day {
     const events = this.events.map((event) => {
       if (event instanceof SocialLinkEventBase && event.getName() === name) {
-        event.updateIsRomantic(isRomantic, {...props, event, time: event.time, stats: event.stats});
+        event.updateIsRomantic(isRomantic, {
+          ...props,
+          event,
+          time: event.time,
+          stats: event.stats,
+        });
       }
       return event;
     });
