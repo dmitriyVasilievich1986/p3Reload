@@ -72,9 +72,10 @@ export function CenterPanel() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { currentDay, calendar, selectedEvent, setCurrentDay, setSelectedEvent, setCalendar } =
     useMainStore();
-  // Name defaults are filled in once per load only. Doing it on every change
-  // would refill the Settings inputs as soon as the user empties them.
-  const hasAppliedNameDefaultsRef = useRef(false);
+  // Name defaults are filled in only until both params are first present in the
+  // URL. Doing it on every change would refill the Settings inputs as soon as the
+  // user empties them.
+  const hasNameParamsRef = useRef(false);
 
   useEffect(() => {
     if (calendar === null) {
@@ -82,11 +83,16 @@ export function CenterPanel() {
     }
 
     const dayParam = searchParams.get('day') ?? DEFAULT_DAY;
-    const shouldApplyNameDefaults =
-      !hasAppliedNameDefaultsRef.current &&
-      (!searchParams.has(SettingsParams.mainCharName) ||
-        !searchParams.has(SettingsParams.mainCharSurname));
-    hasAppliedNameDefaultsRef.current = true;
+    const isNameParamMissing =
+      !searchParams.has(SettingsParams.mainCharName) ||
+      !searchParams.has(SettingsParams.mainCharSurname);
+    // Don't lock this in on the first run: setSearchParams's updater can get a
+    // stale `prev` when the effect re-runs before navigation lands, which would
+    // overwrite the defaults. Keep applying them until they show up in the URL.
+    if (!isNameParamMissing) {
+      hasNameParamsRef.current = true;
+    }
+    const shouldApplyNameDefaults = !hasNameParamsRef.current && isNameParamMissing;
 
     if (!searchParams.has('day') || shouldApplyNameDefaults) {
       setSearchParams(
