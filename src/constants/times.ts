@@ -1,6 +1,7 @@
 export const Times = {
   Morning: 'Morning',
   ExamResults: 'Exam Results',
+  EdogawaMedicine: 'Edogawa Medicine',
   DayFreeTime: 'Day Free Time',
   Day: 'Day',
   EveningFreeTime: 'Evening Free Time',

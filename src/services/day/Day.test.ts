@@ -161,9 +161,11 @@ describe('Day', () => {
       const darkHour = createChagallCafeEvent({ time: Times.DarkHour });
       const dayFreeTime = createStayAwakeEvent({ time: Times.DayFreeTime });
       const eveningFreeTime = createChagallCafeEvent({ time: Times.EveningFreeTime });
+      const edogawaMedicine = createStayAwakeEvent({ time: Times.EdogawaMedicine });
 
       const sorted = Day.sortEvents([
         darkHour,
+        edogawaMedicine,
         evening,
         morning,
         night,
@@ -174,6 +176,7 @@ describe('Day', () => {
 
       expect(sorted).toEqual([
         morning,
+        edogawaMedicine,
         dayFreeTime,
         day,
         eveningFreeTime,
