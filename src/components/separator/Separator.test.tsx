@@ -1,10 +1,14 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vite-plus/test';
+import { cleanup, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vite-plus/test';
 
 import { Separator } from './Separator';
 import { SeparatorPositions } from './types';
 
 describe('Separator', () => {
+  afterEach(() => {
+    cleanup();
+  });
+
   it('renders a plain line when no label is given', () => {
     render(<Separator />);
 
