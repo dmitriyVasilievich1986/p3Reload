@@ -111,7 +111,7 @@ export abstract class NaganakiShrineEventBase extends BaseEvent {
             <TextRow textAlign="center" isBold key="text" text="Improve your Social Link" />
           </>
         }
-        header={`${constructor.arcana}[Naganaki Shrine]`}
+        header={`${constructor.arcana} [Naganaki Shrine]`}
       />
     );
   }
@@ -126,7 +126,7 @@ export abstract class NaganakiShrineEventBase extends BaseEvent {
             <LabelRow key="District" label="District:" text={Districts.NaganakiShrine} />
           </>
         }
-        header={`${this.arcana}[Naganaki Shrine]`}
+        header={`${this.arcana} [Naganaki Shrine]`}
       />
     );
   }
