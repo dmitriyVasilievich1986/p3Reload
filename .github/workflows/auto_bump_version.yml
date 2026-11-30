@@ -2,7 +2,9 @@ name: auto-bump-version
 
 on:
   pull_request:
-    types: [opened]
+    types:
+      - opened
+      - push
     branches:
       - development
 
