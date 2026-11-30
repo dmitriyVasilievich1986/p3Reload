@@ -1,0 +1,64 @@
+name: auto-bump-version
+
+on:
+  pull_request:
+    types: [opened]
+    branches:
+      - development
+
+permissions:
+  contents: write
+
+jobs:
+  auto-bump-version:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.BUMP_APP_ID }}
+          private-key: ${{ secrets.BUMP_APP_PRIVATE_KEY }}
+
+      - name: Checkout PR branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          fetch-depth: 0
+          token: ${{ steps.app-token.outputs.token }}
+
+      - name: Check for existing version commit
+        id: gate
+        run: |
+          BASE_SHA="${{ github.event.pull_request.base.sha }}"
+          HEAD_SHA="${{ github.event.pull_request.head.sha }}"
+          if git log "$BASE_SHA..$HEAD_SHA" --pretty=%s | grep -q "^version:"; then
+            echo "bump=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "bump=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Python
+        if: steps.gate.outputs.bump == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Configure git
+        if: steps.gate.outputs.bump == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Bump version
+        if: steps.gate.outputs.bump == 'true'
+        run: |
+          python .github/scripts/bump_version.py --version-type PATCH
+          NEW_VERSION=$(jq -r '.version' package.json)
+          git add package.json package-lock.json
+          git commit -m "version: bump version to $NEW_VERSION"
+
+      - name: Push changes
+        if: steps.gate.outputs.bump == 'true'
+        run: git push origin HEAD:${{ github.event.pull_request.head.ref }}
