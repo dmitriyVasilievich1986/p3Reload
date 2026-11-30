@@ -619,19 +619,19 @@
     "date": "2009-12-21",
     "events": [
       {
-        "name": "StayAwakeAcademicsEvent",
-        "props": {
-          "isChangeable": true,
-          "skipCheck": false,
-          "time": "Morning"
-        }
-      },
-      {
         "name": "ExamResultsEvent",
         "props": {
           "isChangeable": false,
           "skipCheck": false,
           "time": "Exam Results"
+        }
+      },
+      {
+        "name": "StayAwakeAcademicsEvent",
+        "props": {
+          "isChangeable": true,
+          "skipCheck": false,
+          "time": "Morning"
         }
       },
       {

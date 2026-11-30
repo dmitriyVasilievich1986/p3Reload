@@ -25,10 +25,10 @@ function rowFor(name: string) {
   return screen.getByText(name).closest('li');
 }
 
-function createMagicianSocialLinkStats(currentPoints = 12) {
+function createMagicianSocialLinkStats(currentPoints = 12, level = 1) {
   return createSocialLinkStatsFixture({
     [Arcanas.Magician]: {
-      level: 1,
+      level,
       isRomantic: false,
       currentPoints,
       currentSocialLinkLevel: new SocialLinkLevel({
@@ -98,6 +98,14 @@ describe('getStatPointsTooltipRows', () => {
       { label: 'Current', value: '15 -> 25 pts.' },
       { label: 'Next', value: '60 pts.' },
       { label: 'Left', value: '35 pts.' },
+    ]);
+  });
+
+  it('shows 0 as the previous points when isNewLevel is true', () => {
+    expect(getStatPointsTooltipRows(5, 30, 40, true)).toEqual([
+      { label: 'Current', value: '0 -> 5 pts.' },
+      { label: 'Next', value: '30 pts.' },
+      { label: 'Left', value: '25 pts.' },
     ]);
   });
 
@@ -291,6 +299,26 @@ describe('LeftPanel', () => {
     await user.hover(within(rowFor('Magician')!).getByText('1'));
 
     expect(within(screen.getByRole('tooltip')).getByText('12 -> 20 pts.')).toBeInTheDocument();
+  });
+
+  it('shows 0 as the previous points in the Social Link tooltip after a level up', async () => {
+    const user = userEvent.setup();
+    const day = createDayFixture({
+      statsAtStartOfDay: createStatsFixture({
+        socialLinkStats: createMagicianSocialLinkStats(25, 1),
+      }),
+      statsAtEndOfDay: createStatsFixture({
+        socialLinkStats: createMagicianSocialLinkStats(5, 2),
+      }),
+    });
+    useMainStore.setState({ currentDay: day });
+
+    render(<LeftPanel />);
+
+    await user.click(screen.getByRole('tab', { name: LeftPanelTabNames.SocialLinks }));
+    await user.hover(within(rowFor('Magician')!).getByText('2'));
+
+    expect(within(screen.getByRole('tooltip')).getByText('0 -> 5 pts.')).toBeInTheDocument();
   });
 
   it('shows Episodes stats from statsAtEndOfDay with the level in a Badge', async () => {

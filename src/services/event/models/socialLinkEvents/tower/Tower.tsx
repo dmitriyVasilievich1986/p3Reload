@@ -8,12 +8,10 @@ import {
   type AvailabilityBase,
   SocialLinkLevelAvailability,
   TimeAvailability,
-  CharacterStatsAvailability,
   DayOfWeekAvailability,
   IsEventInHistoryAvailability,
 } from '@services/availability';
 import { SocialLinkLevel } from '@services/stats';
-import { CharacterStatsNames } from '@services/stats/characterStats';
 
 import { SocialLinkEventBase } from '../base';
 import data from './data.json';
@@ -31,15 +29,9 @@ export class TowerEvent extends SocialLinkEventBase {
   static readonly levels = data.map((l) => new SocialLinkLevel(l));
 
   static readonly availabilities: AvailabilityBase[] = [
-    new IsEventInHistoryAvailability({ name: Flags.TowerFlag, isInHistory: true }),
-    new SocialLinkLevelAvailability({ name: Arcanas.Strength, operator: 'ge', level: 4 }),
+    new IsEventInHistoryAvailability({ name: Flags.TowerFlag2, isInHistory: true }),
     new SocialLinkLevelAvailability({ name: Arcanas.Tower, operator: 'lt', level: 10 }),
     new TimeAvailability({ times: [Times.Evening] }),
-    new CharacterStatsAvailability({
-      level: 2,
-      name: CharacterStatsNames.Courage,
-      operator: 'ge',
-    }),
     new DayOfWeekAvailability({
       daysOfWeek: [DayOfWeek.Thursday, DayOfWeek.Friday, DayOfWeek.Saturday, DayOfWeek.Sunday],
     }),

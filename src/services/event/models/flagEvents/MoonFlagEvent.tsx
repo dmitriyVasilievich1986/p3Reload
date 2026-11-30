@@ -1,5 +1,6 @@
 import { Card } from '@components/card';
-import { LabelRow, CheckboxRow } from '@components/row';
+import { LabelRow, CheckboxRow, TextRow } from '@components/row';
+import { Separator } from '@components/separator';
 import { Arcanas } from '@constants/arcanas';
 import { DayOfWeek } from '@constants/dayOfWeek';
 import { Flags } from '@constants/flags';
@@ -59,6 +60,12 @@ export class MoonFlagEvent extends BaseEvent {
               key="moonFlag"
               text={`Talk to "${socialLinkFullNames.Magician}" about Gourmet King`}
             />
+            <Separator className="my-2" />
+            <LabelRow key="district-moon" label="District:" text={Districts.PaulowniaMall} />
+            <TextRow text="Answer Suemitsu's questions in this order:" />
+            <CheckboxRow key="PheromoneCoffee" text="Pheromone Coffee" />
+            <CheckboxRow key="Red" text="Red" />
+            <CheckboxRow key="HagakureBowl" text="Hagakure Bowl" />
           </>
         }
         header={constructor.header}

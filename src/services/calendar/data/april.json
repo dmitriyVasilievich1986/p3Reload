@@ -437,7 +437,7 @@
       {
         "name": "EdogawaMedicineEvent",
         "props": {
-          "time": "Day Free Time",
+          "time": "Edogawa Medicine",
           "isChangeable": false,
           "skipCheck": false
         }
@@ -488,7 +488,7 @@
       {
         "name": "EdogawaMedicineEvent",
         "props": {
-          "time": "Day Free Time",
+          "time": "Edogawa Medicine",
           "isChangeable": false,
           "skipCheck": false
         }
@@ -550,45 +550,17 @@
     "date": "2009-04-25",
     "events": [
       {
-        "name": "TextEvent",
+        "name": "HierophantFlagEvent",
         "props": {
-          "isTall": false,
           "time": "Day Free Time",
           "isChangeable": false,
-          "skipCheck": true,
-          "header": "Hierophant[Prerequisite]",
-          "rows": [
-            {
-              "name": "LabelRow",
-              "props": {
-                "label": "Name:",
-                "text": "Bunkichi and Mitsuko"
-              }
-            },
-            {
-              "name": "LabelRow",
-              "props": {
-                "label": "Place:",
-                "text": "Bookworms Used Books"
-              }
-            },
-            {
-              "name": "CheckboxRow",
-              "props": { "text": "Enter Bookworms bookstore to talk to them." }
-            },
-            {
-              "name": "CheckboxRow",
-              "props": {
-                "text": "Retrieve a Persimmon Leaf from Gekkoukan High School, Corridor."
-              }
-            }
-          ]
+          "skipCheck": false
         }
       },
       {
         "name": "EdogawaMedicineEvent",
         "props": {
-          "time": "Day Free Time",
+          "time": "Edogawa Medicine",
           "isChangeable": false,
           "skipCheck": false
         }
@@ -679,7 +651,7 @@
       {
         "name": "JusticeFlag1Event",
         "props": {
-          "time": "Day free time",
+          "time": "Day Free Time",
           "isChangeable": false,
           "skipCheck": false
         }
@@ -737,7 +709,7 @@
       {
         "name": "JusticeFlag2Event",
         "props": {
-          "time": "Day free time",
+          "time": "Day Free Time",
           "isChangeable": false,
           "skipCheck": false
         }

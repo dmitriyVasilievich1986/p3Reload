@@ -57,6 +57,43 @@ describe('CenterPanel', () => {
     expect(screen.queryByRole('banner', { name: 'Day navigation' })).not.toBeInTheDocument();
   });
 
+  it('sets default name and surname params when they are missing', async () => {
+    const day = createDayFixture({ date: dayjs(DEFAULT_DAY) });
+    useMainStore.getState().setCalendar(new Calendar({ days: [day] }));
+
+    renderCenterPanel('/p3Reload/');
+
+    await waitFor(() => {
+      expect(screen.getByTestId('search')).toHaveTextContent(
+        'mainCharName=change-name-in-settings'
+      );
+    });
+    expect(screen.getByTestId('search')).toHaveTextContent(
+      'mainCharSurname=change-surname-in-settings'
+    );
+  });
+
+  it('keeps existing name and surname params', async () => {
+    const day = createDayFixture({ date: dayjs(DEFAULT_DAY) });
+    useMainStore.getState().setCalendar(new Calendar({ days: [day] }));
+
+    renderCenterPanel('/p3Reload/?mainCharName=Makoto&mainCharSurname=Yuki');
+
+    await waitFor(() => {
+      expect(screen.getByTestId('search')).toHaveTextContent(`day=${DEFAULT_DAY}`);
+    });
+    expect(screen.getByTestId('search')).toHaveTextContent('mainCharName=Makoto');
+    expect(screen.getByTestId('search')).toHaveTextContent('mainCharSurname=Yuki');
+  });
+
+  it('does not set name params while calendar is null', async () => {
+    renderCenterPanel('/p3Reload/');
+
+    await waitFor(() => {
+      expect(screen.getByTestId('search')).not.toHaveTextContent('mainCharName=');
+    });
+  });
+
   it('sets the default day param and currentDay when calendar is set', async () => {
     const day = createDayFixture({ date: dayjs(DEFAULT_DAY) });
     useMainStore.getState().setCalendar(new Calendar({ days: [day] }));
@@ -71,7 +108,13 @@ describe('CenterPanel', () => {
       'flex-[2]',
       'overflow-y-auto'
     );
-    expect(screen.getByRole('banner', { name: 'Day navigation' })).toHaveClass('sticky');
+    expect(screen.getByRole('banner', { name: 'Day navigation' })).toHaveClass(
+      'sticky',
+      '-top-4',
+      'z-30',
+      'bg-slate-100',
+      'dark:bg-slate-950'
+    );
     expect(screen.getByText('April 7, Tuesday')).toBeInTheDocument();
     expect(screen.queryByRole('img', { name: 'Full moon' })).not.toBeInTheDocument();
     expect(screen.queryByRole('img', { name: 'Holiday' })).not.toBeInTheDocument();

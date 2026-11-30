@@ -101,34 +101,10 @@
         }
       },
       {
-        "name": "TextEvent",
+        "name": "DevilFlag1Event",
         "props": {
-          "header": "Devil [Prerequisite]",
           "isChangeable": false,
-          "isTall": false,
-          "rows": [
-            {
-              "name": "LabelRow",
-              "props": {
-                "label": "Name:",
-                "text": "President Tanaka"
-              }
-            },
-            {
-              "name": "LabelRow",
-              "props": {
-                "label": "District:",
-                "text": "Paulownia Mall"
-              }
-            },
-            {
-              "name": "CheckboxRow",
-              "props": {
-                "text": "Give President Tanaka ¥20,000."
-              }
-            }
-          ],
-          "skipCheck": true,
+          "skipCheck": false,
           "time": "Evening Free Time"
         }
       },
@@ -251,7 +227,7 @@
         "props": {
           "isChangeable": false,
           "skipCheck": false,
-          "time": "Day Free Time"
+          "time": "Edogawa Medicine"
         }
       },
       {
@@ -407,34 +383,10 @@
         }
       },
       {
-        "name": "TextEvent",
+        "name": "DevilFlag2Event",
         "props": {
-          "header": "Devil [Prerequisite]",
           "isChangeable": false,
-          "isTall": false,
-          "rows": [
-            {
-              "name": "LabelRow",
-              "props": {
-                "label": "Name:",
-                "text": "President Tanaka"
-              }
-            },
-            {
-              "name": "LabelRow",
-              "props": {
-                "label": "District:",
-                "text": "Paulownia Mall"
-              }
-            },
-            {
-              "name": "CheckboxRow",
-              "props": {
-                "text": "Give President Tanaka ¥10,000."
-              }
-            }
-          ],
-          "skipCheck": true,
+          "skipCheck": false,
           "time": "Evening Free Time"
         }
       },
@@ -694,34 +646,10 @@
         }
       },
       {
-        "name": "TextEvent",
+        "name": "DevilFlag3Event",
         "props": {
-          "header": "Devil [Prerequisite]",
           "isChangeable": false,
-          "isTall": false,
-          "rows": [
-            {
-              "name": "LabelRow",
-              "props": {
-                "label": "Name:",
-                "text": "President Tanaka"
-              }
-            },
-            {
-              "name": "LabelRow",
-              "props": {
-                "label": "District:",
-                "text": "Paulownia Mall"
-              }
-            },
-            {
-              "name": "CheckboxRow",
-              "props": {
-                "text": "Give President Tanaka ¥10,000."
-              }
-            }
-          ],
-          "skipCheck": true,
+          "skipCheck": false,
           "time": "Evening Free Time"
         }
       },
@@ -926,6 +854,14 @@
           "isChangeable": true,
           "skipCheck": false,
           "time": "Day"
+        }
+      },
+      {
+        "name": "TowerFlag2Event",
+        "props": {
+          "isChangeable": false,
+          "skipCheck": false,
+          "time": "Evening Free Time"
         }
       },
       {

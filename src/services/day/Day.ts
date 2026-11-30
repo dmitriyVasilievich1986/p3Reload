@@ -127,8 +127,9 @@ export class Day {
    */
   static sortEvents(events: BaseEvent[]): BaseEvent[] {
     const timesMapping = {
+      [Times.ExamResults]: 5,
       [Times.Morning]: 10,
-      [Times.ExamResults]: 15,
+      [Times.EdogawaMedicine]: 15,
       [Times.DayFreeTime]: 20,
       [Times.Day]: 30,
       [Times.EveningFreeTime]: 40,
@@ -319,7 +320,12 @@ export class Day {
   ): Day {
     const events = this.events.map((event) => {
       if (event instanceof SocialLinkEventBase && event.getName() === name) {
-        event.updateIsRomantic(isRomantic, {...props, event, time: event.time, stats: event.stats});
+        event.updateIsRomantic(isRomantic, {
+          ...props,
+          event,
+          time: event.time,
+          stats: event.stats,
+        });
       }
       return event;
     });

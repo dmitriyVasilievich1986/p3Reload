@@ -193,6 +193,57 @@ describe('Settings', () => {
     expect(useMainStore.getState().calendar).toBeNull();
   });
 
+  it('shows a "Surname" placeholder and empty value when mainCharSurname is unset', async () => {
+    const user = userEvent.setup();
+    renderSettings();
+
+    await user.click(screen.getByRole('button', { name: 'Open settings' }));
+
+    const input = screen.getByLabelText('Protagonist surname');
+    expect(input).toHaveValue('');
+    expect(input).toHaveAttribute('placeholder', 'Surname');
+  });
+
+  it('shows a tooltip when hovering the import button', async () => {
+    const user = userEvent.setup();
+    renderSettings();
+
+    await user.click(screen.getByRole('button', { name: 'Open settings' }));
+    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+
+    await user.hover(screen.getByRole('button', { name: 'Import calendar' }));
+
+    expect(screen.getByRole('tooltip')).toHaveTextContent('Import calendar from a JSON file');
+  });
+
+  it('shows a tooltip when hovering the export button', async () => {
+    const user = userEvent.setup();
+    useMainStore.setState({ calendar: createCalendar([{ date: '2009-04-07', events: [] }]) });
+    renderSettings();
+
+    await user.click(screen.getByRole('button', { name: 'Open settings' }));
+    await user.hover(screen.getByRole('button', { name: 'Export calendar' }));
+
+    expect(screen.getByRole('tooltip')).toHaveTextContent('Export calendar as a JSON file');
+  });
+
+  it('still shows the export tooltip when the export button is disabled', async () => {
+    const user = userEvent.setup();
+    renderSettings();
+
+    await user.click(screen.getByRole('button', { name: 'Open settings' }));
+
+    const exportButton = screen.getByRole('button', { name: 'Export calendar' });
+    expect(exportButton).toBeDisabled();
+
+    // The disabled button ignores pointer events, so hover its Tooltip wrapper.
+    const wrapper = exportButton.parentElement;
+    expect(wrapper).not.toBeNull();
+    await user.hover(wrapper as HTMLElement);
+
+    expect(screen.getByRole('tooltip')).toHaveTextContent('Export calendar as a JSON file');
+  });
+
   it('disables the export button when there is no calendar', async () => {
     const user = userEvent.setup();
 

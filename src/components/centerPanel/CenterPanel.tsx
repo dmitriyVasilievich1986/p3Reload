@@ -1,5 +1,5 @@
 import dayjs, { type Dayjs } from 'dayjs';
-import { cloneElement, isValidElement, useEffect, type ReactElement } from 'react';
+import { cloneElement, isValidElement, useEffect, useRef, type ReactElement } from 'react';
 import { useSearchParams } from 'react-router';
 
 import holidayIcon from '@assets/holiday.svg';
@@ -9,6 +9,11 @@ import { type CardProps } from '@components/card';
 import { DateStepButton, DateStepDirections } from '@components/dateStepButton';
 import { Tooltip, TooltipPositions } from '@components/tooltip';
 import { DEFAULT_DAY } from '@constants/dates';
+import {
+  DEFAULT_MAIN_CHAR_NAME_PARAM,
+  DEFAULT_MAIN_CHAR_SURNAME_PARAM,
+  SettingsParams,
+} from '@constants/settings';
 import { eventFactory, BaseEvent } from '@services/event';
 import { SocialLinkEventBase } from '@services/event/models/socialLinkEvents/base';
 import { SpecialEventsNames } from '@services/event/models/specialEvents/types';
@@ -67,6 +72,10 @@ export function CenterPanel() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { currentDay, calendar, selectedEvent, setCurrentDay, setSelectedEvent, setCalendar } =
     useMainStore();
+  // Name defaults are filled in only until both params are first present in the
+  // URL. Doing it on every change would refill the Settings inputs as soon as the
+  // user empties them.
+  const hasNameParamsRef = useRef(false);
 
   useEffect(() => {
     if (calendar === null) {
@@ -74,12 +83,32 @@ export function CenterPanel() {
     }
 
     const dayParam = searchParams.get('day') ?? DEFAULT_DAY;
+    const isNameParamMissing =
+      !searchParams.has(SettingsParams.mainCharName) ||
+      !searchParams.has(SettingsParams.mainCharSurname);
+    // Don't lock this in on the first run: setSearchParams's updater can get a
+    // stale `prev` when the effect re-runs before navigation lands, which would
+    // overwrite the defaults. Keep applying them until they show up in the URL.
+    if (!isNameParamMissing) {
+      hasNameParamsRef.current = true;
+    }
+    const shouldApplyNameDefaults = !hasNameParamsRef.current && isNameParamMissing;
 
-    if (!searchParams.has('day')) {
+    if (!searchParams.has('day') || shouldApplyNameDefaults) {
       setSearchParams(
         (prev) => {
           if (!prev.has('day')) {
             prev.set('day', DEFAULT_DAY);
+          }
+
+          if (shouldApplyNameDefaults) {
+            if (!prev.has(SettingsParams.mainCharName)) {
+              prev.set(SettingsParams.mainCharName, DEFAULT_MAIN_CHAR_NAME_PARAM);
+            }
+
+            if (!prev.has(SettingsParams.mainCharSurname)) {
+              prev.set(SettingsParams.mainCharSurname, DEFAULT_MAIN_CHAR_SURNAME_PARAM);
+            }
           }
 
           return prev;
@@ -160,9 +189,12 @@ export function CenterPanel() {
       aria-label="Center panel"
       className="min-h-0 min-w-0 flex-[2] overflow-y-auto border-slate-200 p-4 dark:border-slate-800"
     >
+      {/* -top-4/-mt-4 cancel the section's p-4 so the header sits flush with the top
+          edge and nothing scrolls into view above it. z-30 keeps it over the Card
+          badges (z-10) and clear button (z-20), which share this stacking context. */}
       <header
         aria-label="Day navigation"
-        className="sticky top-0 z-10 -mx-4 mb-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-slate-200 bg-slate-100 px-4 py-2 dark:border-slate-800 dark:bg-slate-950"
+        className="sticky -top-4 z-30 -mx-4 -mt-4 mb-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-slate-200 bg-slate-100 px-4 py-2 dark:border-slate-800 dark:bg-slate-950"
       >
         <div className="flex justify-start">
           <DateStepButton date={previousDate} direction={DateStepDirections.left} />
