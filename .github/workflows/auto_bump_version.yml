@@ -5,6 +5,7 @@ on:
     types:
       - opened
       - push
+      - pull_request
     branches:
       - development
 
