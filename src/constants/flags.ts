@@ -1,6 +1,7 @@
 export const Flags = {
   MoonFlag: 'MoonFlag',
   TowerFlag: 'TowerFlag',
+  TowerFlag2: 'TowerFlag2',
   JusticeFlag1: 'JusticeFlag1',
   JusticeFlag2: 'JusticeFlag2',
   JusticeFlag3: 'JusticeFlag3',

@@ -1,6 +1,5 @@
 import { Card } from '@components/card';
-import { LabelRow, CheckboxRow, TextRow } from '@components/row';
-import { Separator } from '@components/separator';
+import { LabelRow, CheckboxRow } from '@components/row';
 import { Arcanas } from '@constants/arcanas';
 import { DayOfWeek } from '@constants/dayOfWeek';
 import { Flags } from '@constants/flags';
@@ -60,14 +59,6 @@ export class TowerFlagEvent extends BaseEvent {
               key="towerFlag"
               text={`Talk to "${socialLinkFullNames.Strength}" about Strange Monk`}
             />
-            <Separator className="my-2" />
-            <LabelRow key="district-bar" label="District:" text={Districts.PaulowniaMall} />
-            <LabelRow key="place-bar" label="Place:" text={Places.ClubEscapade} />
-            <TextRow text="Talk to the monk located upstairs; he wants his booze. Talk to the bartender downstairs and get the order of the drinks right to start the social link. The drink order is:" />
-            <CheckboxRow key="Margarita" text="Margarita." />
-            <CheckboxRow key="BloodyMary" text="Bloody Mary." />
-            <CheckboxRow key="Screwdriver" text="Screwdriver." />
-            <CheckboxRow key="OolongTea" text="Oolong Tea." />
           </>
         }
         header={constructor.header}

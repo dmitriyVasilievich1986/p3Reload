@@ -857,6 +857,14 @@
         }
       },
       {
+        "name": "TowerFlag2Event",
+        "props": {
+          "isChangeable": false,
+          "skipCheck": false,
+          "time": "Evening Free Time"
+        }
+      },
+      {
         "name": "Tower",
         "props": {
           "isChangeable": true,
