@@ -1,13 +1,9 @@
 name: auto-bump-version
 
 on:
-  push:
-    branches:
-      - master
-      - development
   pull_request:
+    types: [opened]
     branches:
-      - master
       - development
 
 permissions:
