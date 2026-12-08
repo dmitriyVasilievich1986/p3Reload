@@ -1,3 +1,8 @@
-import Card from "./Card";
+/**
+ * Card
+ */
 
-export { Card };
+export { Card } from './Card';
+export { CardIcons } from './types';
+
+export type { CardIcon, CardIconName, CardProps } from './types';
